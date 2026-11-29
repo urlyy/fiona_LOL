@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LocalLOLPracticeTool.PracticeWindow"
+        Title="Fiona_LOL · F11 全屏"
+        Width="1600" Height="900"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="Full" CanResize="True"
+        Background="Black">
+  <Grid>
+    <Grid x:Name="GameLayer" IsVisible="False">
+      <Image x:Name="Screen" Stretch="Fill" RenderOptions.BitmapInterpolationMode="None" />
+      <TextBlock x:Name="Hint" IsVisible="False" Text="右键：走位 / 攻击假人    QWER：技能    S：停止    滚轮：缩放    空格：回中    Esc：退出"
+               FontSize="13" Opacity="0.65" Foreground="White" Margin="24"
+               HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+    </Grid>
+    <Image x:Name="LoadingArt" Source="avares://Fiona_LOL/Assets/PracticeLoading.jpg" Stretch="Uniform" />
+    <Border x:Name="StatusPanel" VerticalAlignment="Bottom" Height="168"
+            Padding="56,0,48,38" IsHitTestVisible="False">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Offset="0" Color="#003F2035" />
+          <GradientStop Offset="0.6" Color="#6747223C" />
+          <GradientStop Offset="1" Color="#AB49263E" />
+        </LinearGradientBrush>
+      </Border.Background>
+      <TextBlock x:Name="Status" Text="正在加载…" VerticalAlignment="Bottom"
+                 FontSize="29" Foreground="#FFFAEF">
+        <TextBlock.Effect>
+          <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Color="#5B2942" Opacity="0.9" />
+        </TextBlock.Effect>
+      </TextBlock>
+    </Border>
+  </Grid>
+</Window>

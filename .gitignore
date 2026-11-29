@@ -1,0 +1,29 @@
+# 构建产物
+bin/
+obj/
+dist/
+.cache/
+.staging-*/
+_packs/
+cache/
+.dotnet-home/
+.nuget/
+*.user
+practice-run.log
+out-*.png
+trim-*.png
+probe.png
+stdout*.txt
+_selfcontained_test/
+_sc2/
+_sc3/
+
+# 游戏数据：体积大，且是 Riot 的素材，不进仓库
+# content/ 用 --pack 从本机安装生成；哈希字典见 docs/content.md
+content/
+
+# 完整哈希字典的原始文件（255 MB）：仓库里只放压缩版 merged_hashes.cache.gz，
+# 跑 --pack 时 build.ps1 会自动解压出来
+data/hashes/merged_hashes.cache
+data/hashes/communitydragon/
+data/hashes/mimir/

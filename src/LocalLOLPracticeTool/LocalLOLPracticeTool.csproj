@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Fiona_LOL / Fiona_LOL — a standalone practice-ground program. It uses the vendored
+         ReyEngine libraries (asset parsing, map/skeleton/animation/texture decoding, D3D11 rendering) as
+         dependencies only; the engine's editor application is neither referenced nor built. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Fiona_LOL</AssemblyName>
+    <RootNamespace>LocalLOLPracticeTool</RootNamespace>
+    <Product>Fiona_LOL</Product>
+    <ApplicationIcon>Assets/League.ico</ApplicationIcon>
+    <AssemblyTitle>Fiona_LOL</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup Label="Window chrome and HUD art">
+    <AvaloniaResource Include="Assets/League.ico" />
+    <AvaloniaResource Include="Assets/PracticeLoading.jpg" />
+    <AvaloniaResource Include="Assets/Cursors/hover_precise.png" />
+    <AvaloniaResource Include="Assets/Cursors/hover_enemy_precise.png" />
+    <AvaloniaResource Include="Assets/Fonts/LXGWWenKai-Regular.ttf" />
+    <!-- 心宜's portrait for the HUD (cropped at run time), and the one effect system no WAD carries. -->
+    <EmbeddedResource Include="Assets/PortraitPoster.jpg" LogicalName="Fiora.PortraitPoster.jpg" />
+    <EmbeddedResource Include="Assets/CursorMoveTo.bin" LogicalName="Practice.CursorMoveTo.bin" />
+  </ItemGroup>
+
+  <ItemGroup Label="Third-party notices that must ship next to the executable">
+    <None Update="Assets/Fonts/OFL.txt" TargetPath="licenses/LXGW-WenKai/OFL.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup Label="NuGet">
+    <PackageReference Include="Avalonia" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.2" />
+    <!-- ReyEngine: the engine libraries only (asset parsing, map/skeleton/animation/texture decoding, the D3D11
+         renderer). Packaged from the engine repository into lib/nuget; the engine's editor app is not referenced. -->
+    <PackageReference Include="ReyEngine.Core" Version="0.5.4" />
+    <PackageReference Include="ReyEngine.Formats" Version="0.5.4" />
+    <PackageReference Include="ReyEngine.Rendering" Version="0.5.4" />
+    <PackageReference Include="ReyEngine.Rendering.D3D11" Version="0.5.4" />
+  </ItemGroup>
+
+</Project>
